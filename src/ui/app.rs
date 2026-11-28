@@ -21,7 +21,7 @@ use super::settings::{open_about, open_usage_limit};
 use super::{About, DeleteChat, NewChat, NextChat, OpenSettings, PreviousChat, Stop};
 
 /// The window's root view. Owns the account, local data and every flow that talks to the network.
-pub struct Patina {
+pub struct Celuris {
     pub(super) auth: Arc<Auth>,
     pub(super) store: Store,
     pub(super) settings: Settings,
@@ -295,12 +295,12 @@ fn delete_keeping(store: &Store, id: &str, drafts: &[store::Attachment]) -> io::
 
 const SESSION_ENDED: &str = "Your session ended. Sign in again to continue.";
 const REVOKE_UNCONFIRMED: &str =
-    "Signed out. If this Mac was offline, also disconnect Patina in ChatGPT settings.";
+    "Signed out. If this Mac was offline, also disconnect Celuris in ChatGPT settings.";
 
-/// `PATINA_PREVIEW=1` in a debug build skips sign-in with a fake account, so screens can be
+/// `CELURIS_PREVIEW=1` in a debug build skips sign-in with a fake account, so screens can be
 /// checked without a ChatGPT login. Release builds never take this path.
 fn preview_account() -> Option<Account> {
-    (cfg!(debug_assertions) && std::env::var("PATINA_PREVIEW").as_deref() == Ok("1")).then(|| {
+    (cfg!(debug_assertions) && std::env::var("CELURIS_PREVIEW").as_deref() == Ok("1")).then(|| {
         Account {
             email: "you@example.com".into(),
             name: Some("Sardar".into()),
@@ -339,7 +339,7 @@ fn unix_now() -> i64 {
         .map_or(0, |d| d.as_secs() as i64)
 }
 
-impl Patina {
+impl Celuris {
     pub fn new(store: Store, data_dir: &Path, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let preview = preview_account();
         let auth = Arc::new(Auth::load(data_dir));
@@ -447,23 +447,23 @@ impl Patina {
         this
     }
 
-    /// Debug preview only: `PATINA_PREVIEW_PROMPT` sends a message on launch,
-    /// `PATINA_PREVIEW_DIALOG` (settings, welcome, usage, about, delete) opens a dialog,
-    /// `PATINA_PREVIEW_ATTACH=a.png:b.pdf` attaches files, `PATINA_PREVIEW_SIGNIN` (waiting,
-    /// error, planoff, ended, revoke) shows a sign-in state and `PATINA_PREVIEW_SIZE=720x480`
+    /// Debug preview only: `CELURIS_PREVIEW_PROMPT` sends a message on launch,
+    /// `CELURIS_PREVIEW_DIALOG` (settings, welcome, usage, about, delete) opens a dialog,
+    /// `CELURIS_PREVIEW_ATTACH=a.png:b.pdf` attaches files, `CELURIS_PREVIEW_SIGNIN` (waiting,
+    /// error, planoff, ended, revoke) shows a sign-in state and `CELURIS_PREVIEW_SIZE=720x480`
     /// resizes the window, so states that need input can be checked without a keyboard.
     fn run_preview_steps(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let preview_size = std::env::var("PATINA_PREVIEW_SIZE").ok().and_then(|s| {
+        let preview_size = std::env::var("CELURIS_PREVIEW_SIZE").ok().and_then(|s| {
             let (w, h) = s.split_once('x')?;
             Some(size(px(w.parse().ok()?), px(h.parse().ok()?)))
         });
         if let Some(preview_size) = preview_size {
             window.resize(preview_size);
         }
-        if let Some(paths) = std::env::var_os("PATINA_PREVIEW_ATTACH") {
+        if let Some(paths) = std::env::var_os("CELURIS_PREVIEW_ATTACH") {
             self.attach_paths(std::env::split_paths(&paths).collect(), window, cx);
         }
-        if let Ok(state) = std::env::var("PATINA_PREVIEW_SIGNIN") {
+        if let Ok(state) = std::env::var("CELURIS_PREVIEW_SIGNIN") {
             self.account = None;
             match state.as_str() {
                 "waiting" => self.sign_in.cancel = Some(Arc::default()),
@@ -483,12 +483,12 @@ impl Patina {
             }
             self.enter(window, cx);
         }
-        if let Ok(prompt) = std::env::var("PATINA_PREVIEW_PROMPT") {
+        if let Ok(prompt) = std::env::var("CELURIS_PREVIEW_PROMPT") {
             self.input
                 .update(cx, |input, cx| input.set_value(prompt, window, cx));
             self.send(window, cx);
         }
-        match std::env::var("PATINA_PREVIEW_DIALOG").as_deref() {
+        match std::env::var("CELURIS_PREVIEW_DIALOG").as_deref() {
             Ok("settings") => self.open_settings(window, cx),
             Ok("welcome") => self.open_welcome(window, cx),
             Ok("usage") => open_usage_limit(window, cx),
@@ -1009,11 +1009,11 @@ impl Patina {
     }
 }
 
-impl Render for Patina {
+impl Render for Celuris {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         div()
-            .id("patina")
-            .key_context("Patina")
+            .id("celuris")
+            .key_context("Celuris")
             .track_focus(&self.focus_handle)
             .size_full()
             .bg(cx.theme().background)

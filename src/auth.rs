@@ -37,7 +37,7 @@ const RESOURCE: &str = "https://api.openai.com/v1";
 const SCOPE: &str = "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct";
 const PLAN_SCOPE: &str = "chatgpt.tokens.use.direct";
 const DYNAMIC_CLIENT: &str = "dynamic_agent_client";
-const KEYCHAIN_SERVICE: &str = "io.github.syrymuly.patina";
+const KEYCHAIN_SERVICE: &str = "io.github.syrymuly.celuris";
 const KEYCHAIN_ACCOUNT: &str = "credentials";
 const REFRESH_MARGIN_SECS: i64 = 120;
 /// Documented access-token lifetime, used if a refresh response leaves out `expires_in`.
@@ -920,7 +920,7 @@ mod tests {
         let reg = registration(None, None);
         let url = authorize_url(
             &reg,
-            "Patina",
+            "Celuris",
             "http://127.0.0.1:5000/auth/callback",
             "st",
             "no",
@@ -929,7 +929,7 @@ mod tests {
         assert!(url.starts_with("https://auth.openai.com/api/accounts/authorize?"));
         let q = query(&url);
         assert_eq!(q["client_id"], "dynamic_agent_client");
-        assert_eq!(q["agent_name_hint"], "Patina");
+        assert_eq!(q["agent_name_hint"], "Celuris");
         assert_eq!(q["response_type"], "code");
         assert_eq!(q["redirect_uri"], "http://127.0.0.1:5000/auth/callback");
         assert_eq!(q["scope"], SCOPE);
@@ -947,7 +947,7 @@ mod tests {
         let reg = registration(Some("oaiapp_123"), Some("a@b.c"));
         let q = query(&authorize_url(
             &reg,
-            "Patina",
+            "Celuris",
             "http://127.0.0.1:1/auth/callback",
             "s",
             "n",
@@ -1207,7 +1207,7 @@ mod tests {
 
     #[test]
     fn signed_out_auth_and_registration_file() {
-        let dir = std::env::temp_dir().join(format!("patina-auth-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("celuris-auth-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fn shareable<T: Send + Sync>() {}
         shareable::<Auth>();
@@ -1252,7 +1252,7 @@ mod tests {
             (stray, good)
         });
         let cancel = AtomicBool::new(false);
-        let (stream, cb) = wait_for_callback(&listener, "s", None, "Patina", &cancel).unwrap();
+        let (stream, cb) = wait_for_callback(&listener, "s", None, "Celuris", &cancel).unwrap();
         assert_eq!((cb.code.as_str(), cb.client_id.as_str()), ("c", "oaiapp_1"));
         respond(&stream, "200 OK", "done");
         drop(stream);
@@ -1261,7 +1261,7 @@ mod tests {
         assert!(good.starts_with("HTTP/1.1 200") && good.ends_with("done</p>"));
 
         cancel.store(true, Ordering::Relaxed);
-        let cancelled = wait_for_callback(&listener, "s", None, "Patina", &cancel);
+        let cancelled = wait_for_callback(&listener, "s", None, "Celuris", &cancel);
         assert!(matches!(cancelled, Err(AuthError::Cancelled)));
     }
 }

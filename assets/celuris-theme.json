@@ -1,9 +1,9 @@
 {
-  "name": "Patina",
+  "name": "Celuris",
   "author": "syrymuly",
   "themes": [
     {
-      "name": "Patina Light",
+      "name": "Celuris Light",
       "mode": "light",
       "radius": 8,
       "radius.lg": 12,
@@ -94,7 +94,7 @@
       }
     },
     {
-      "name": "Patina Dark",
+      "name": "Celuris Dark",
       "mode": "dark",
       "radius": 8,
       "radius.lg": 12,

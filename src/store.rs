@@ -262,7 +262,7 @@ mod tests {
     use super::*;
 
     fn temp_store() -> Store {
-        let dir = std::env::temp_dir().join(format!("patina-store-test-{}", Uuid::now_v7()));
+        let dir = std::env::temp_dir().join(format!("celuris-store-test-{}", Uuid::now_v7()));
         Store::open(dir).unwrap()
     }
 

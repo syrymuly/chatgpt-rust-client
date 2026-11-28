@@ -8,12 +8,12 @@ use gpui_kit::*;
 
 mod ui;
 
-const THEME: &str = include_str!("../assets/patina-theme.json");
+const THEME: &str = include_str!("../assets/celuris-theme.json");
 const MARK: &[u8] = include_bytes!("../assets/mark.svg");
 
 gpui_kit::assets::icon_assets!(ExtraIcons, [Paperclip, SquarePen, FileImage]);
 
-/// The kit's component icons plus the few extra Lucide icons and Patina's mark.
+/// The kit's component icons plus the few extra Lucide icons and Celuris's mark.
 struct Assets;
 
 impl AssetSource for Assets {
@@ -34,9 +34,9 @@ impl AssetSource for Assets {
     }
 }
 
-/// `PATINA_DATA_DIR` points the app at another folder, e.g. seeded test data.
+/// `CELURIS_DATA_DIR` points the app at another folder, e.g. seeded test data.
 fn data_dir() -> PathBuf {
-    std::env::var_os("PATINA_DATA_DIR")
+    std::env::var_os("CELURIS_DATA_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
             dirs::data_dir()
@@ -45,14 +45,14 @@ fn data_dir() -> PathBuf {
         })
 }
 
-/// Registers the bundled Patina themes; the window keeps them in step with the system appearance.
+/// Registers the bundled Celuris themes; the window keeps them in step with the system appearance.
 fn load_theme(cx: &mut App) {
     let registry = ThemeRegistry::global_mut(cx);
     registry
         .load_themes_from_str(THEME)
         .expect("bundled theme is valid");
-    let light = registry.themes().get("Patina Light").cloned();
-    let dark = registry.themes().get("Patina Dark").cloned();
+    let light = registry.themes().get("Celuris Light").cloned();
+    let dark = registry.themes().get("Celuris Dark").cloned();
     let theme = Theme::global_mut(cx);
     if let Some(light) = light {
         theme.light_theme = light;
@@ -96,15 +96,15 @@ fn bind_keys_and_menus(cx: &mut App) {
 
     cx.set_menus([
         Menu::new(APP_NAME).items([
-            MenuItem::action("About Patina", ui::About),
+            MenuItem::action("About Celuris", ui::About),
             MenuItem::separator(),
             MenuItem::action("Settings…", ui::OpenSettings),
             MenuItem::separator(),
-            MenuItem::action("Hide Patina", ui::Hide),
+            MenuItem::action("Hide Celuris", ui::Hide),
             MenuItem::action("Hide Others", ui::HideOthers),
             MenuItem::action("Show All", ui::ShowAll),
             MenuItem::separator(),
-            MenuItem::action("Quit Patina", ui::Quit),
+            MenuItem::action("Quit Celuris", ui::Quit),
         ]),
         Menu::new("File").items([
             MenuItem::action("New Chat", ui::NewChat),
@@ -144,7 +144,7 @@ fn window_options(cx: &App) -> WindowOptions {
             cx,
         ))),
         window_min_size: Some(size(px(720.), px(480.))),
-        // The window moves from Patina's own title bands (see `ui::title_band`), so AppKit
+        // The window moves from Celuris's own title bands (see `ui::title_band`), so AppKit
         // doesn't also claim the strip under the traffic lights or delay clicks in it.
         app_owns_titlebar_drag: true,
         ..Default::default()
@@ -169,7 +169,7 @@ fn main() {
         cx.on_window_closed(|cx, _| cx.quit()).detach();
         let options = window_options(cx);
         gpui_kit::open_window(options, cx, |window, cx| {
-            cx.new(|cx| ui::Patina::new(store, &data_dir, window, cx))
+            cx.new(|cx| ui::Celuris::new(store, &data_dir, window, cx))
         })
         .expect("failed to open window");
         cx.activate(true);
@@ -184,6 +184,6 @@ mod tests {
     fn bundled_theme_has_both_modes() {
         let set: ThemeSet = serde_json::from_str(super::THEME).unwrap();
         let names: Vec<_> = set.themes.iter().map(|t| t.name.to_string()).collect();
-        assert_eq!(names, ["Patina Light", "Patina Dark"]);
+        assert_eq!(names, ["Celuris Light", "Celuris Dark"]);
     }
 }

@@ -9,7 +9,7 @@ use gpui_kit::component::{
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
-use super::{Patina, USAGE_URL, title_band};
+use super::{Celuris, USAGE_URL, title_band};
 
 /// Which sidebar heading a chat last updated at `updated_at` (unix seconds) falls under.
 pub(super) fn day_group(updated_at: i64, now: DateTime<Local>) -> &'static str {
@@ -45,7 +45,7 @@ fn row(id: impl Into<ElementId>, active: bool, cx: &App) -> Stateful<Div> {
 }
 
 /// The commands for one chat, shared by its right-click menu and its "…" button.
-fn chat_menu(menu: PopupMenu, view: &Entity<Patina>, chat: &ChatSummary) -> PopupMenu {
+fn chat_menu(menu: PopupMenu, view: &Entity<Celuris>, chat: &ChatSummary) -> PopupMenu {
     let (view, id, title) = (view.clone(), chat.id.clone(), chat.title.clone());
     menu.item(
         PopupMenuItem::new("Delete…").on_click(move |_, window, cx| {
@@ -56,7 +56,7 @@ fn chat_menu(menu: PopupMenu, view: &Entity<Patina>, chat: &ChatSummary) -> Popu
     )
 }
 
-fn account_menu(menu: PopupMenu, view: &Entity<Patina>) -> PopupMenu {
+fn account_menu(menu: PopupMenu, view: &Entity<Celuris>) -> PopupMenu {
     let (settings_view, sign_out_view) = (view.clone(), view.clone());
     menu.item(
         PopupMenuItem::new("Settings…").on_click(move |_, window, cx| {
@@ -72,7 +72,7 @@ fn account_menu(menu: PopupMenu, view: &Entity<Patina>) -> PopupMenu {
     )
 }
 
-impl Patina {
+impl Celuris {
     pub(super) fn render_sidebar(
         &mut self,
         window: &mut Window,
@@ -171,7 +171,7 @@ impl Patina {
     fn render_chat_row(
         &self,
         chat: &ChatSummary,
-        view: &Entity<Patina>,
+        view: &Entity<Celuris>,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let active = chat.id == self.chat.id;

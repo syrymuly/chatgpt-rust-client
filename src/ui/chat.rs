@@ -19,7 +19,7 @@ use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
 use super::app::{Retry, TurnError};
-use super::{COLUMN, Patina, title_band};
+use super::{COLUMN, Celuris, title_band};
 
 /// "Good evening, Sardar": the time of day plus the first name, when the account has one.
 pub(super) fn greeting(name: Option<&str>, hour: u32) -> String {
@@ -69,7 +69,7 @@ pub(super) fn attachment_chip(
         )
 }
 
-impl Patina {
+impl Celuris {
     pub(super) fn render_chat(
         &mut self,
         window: &mut Window,
@@ -175,7 +175,7 @@ impl Patina {
     }
 }
 
-fn render_row(view: &Entity<Patina>, ix: usize, window: &mut Window, cx: &mut App) -> AnyElement {
+fn render_row(view: &Entity<Celuris>, ix: usize, window: &mut Window, cx: &mut App) -> AnyElement {
     let this = view.read(cx);
     let Some(message) = this.chat.messages.get(ix).cloned() else {
         return div().into_any_element();
@@ -246,7 +246,7 @@ fn user_message(ix: usize, message: Message, cx: &App) -> impl IntoElement {
 }
 
 fn assistant_message(
-    view: &Entity<Patina>,
+    view: &Entity<Celuris>,
     ix: usize,
     message: Message,
     reply: Option<(Entity<TextViewState>, bool)>,
@@ -308,7 +308,7 @@ fn assistant_message(
 
 /// A line under the last turn saying why it has no reply, with a way to ask again.
 fn turn_note(
-    view: &Entity<Patina>,
+    view: &Entity<Celuris>,
     note: TurnError,
     color: Hsla,
     window: &mut Window,
