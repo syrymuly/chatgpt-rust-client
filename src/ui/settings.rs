@@ -6,9 +6,9 @@ use gpui_kit::component::link::Link;
 use gpui_kit::component::{ActiveTheme as _, StyledExt as _, WindowExt as _, h_flex, v_flex};
 use gpui_kit::*;
 
-use super::{Patina, USAGE_URL};
+use super::{Celuris, USAGE_URL};
 
-impl Patina {
+impl Celuris {
     pub(super) fn open_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(account) = self.account.clone().filter(|_| self.signed_in()) else {
             return;

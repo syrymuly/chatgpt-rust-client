@@ -7,11 +7,11 @@ use gpui_kit::component::{
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
-use super::{Patina, title_band};
+use super::{Celuris, title_band};
 
 const PLAN_USAGE_OFF: &str = "Plan usage wasn't enabled for this app. Sign in again and allow it.";
 
-impl Patina {
+impl Celuris {
     pub(super) fn render_sign_in(
         &mut self,
         window: &mut Window,

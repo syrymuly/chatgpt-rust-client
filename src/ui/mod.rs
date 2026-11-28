@@ -5,12 +5,12 @@ mod settings;
 mod sidebar;
 mod sign_in;
 
-pub use app::Patina;
+pub use app::Celuris;
 use gpui_kit::component::InteractiveElementExt as _;
 use gpui_kit::*;
 
 gpui_kit::actions!(
-    patina,
+    celuris,
     [
         NewChat,
         DeleteChat,
@@ -34,7 +34,7 @@ pub const USAGE_URL: &str = "https://chatgpt.com/settings/usage";
 /// The conversation column: messages and the composer share one width.
 const COLUMN: Rems = rems(47.5);
 
-/// A title bar strip, drawn by Patina under the transparent native one: dragging it moves
+/// A title bar strip, drawn by Celuris under the transparent native one: dragging it moves
 /// the window and a double-click zooms or minimizes it, per the system setting.
 fn title_band(id: &'static str, window: &mut Window, cx: &mut App) -> Stateful<Div> {
     // The move starts on the first drag after a press, so a click stays a click.

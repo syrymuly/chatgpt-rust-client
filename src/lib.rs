@@ -1,4 +1,4 @@
-pub const APP_NAME: &str = "Patina";
+pub const APP_NAME: &str = "Celuris";
 
 pub mod api;
 pub mod auth;

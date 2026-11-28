@@ -16,7 +16,7 @@ use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
 use super::chat::attachment_chip;
-use super::{COLUMN, Patina, USAGE_URL};
+use super::{COLUMN, Celuris, USAGE_URL};
 
 const MAX_ATTACHMENT_BYTES: u64 = 20 * 1024 * 1024;
 
@@ -73,7 +73,7 @@ impl Pick {
     }
 }
 
-impl Patina {
+impl Celuris {
     pub(super) fn pick_files(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let paths = cx.prompt_for_paths(PathPromptOptions {
             files: true,
